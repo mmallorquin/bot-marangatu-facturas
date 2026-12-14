@@ -86,7 +86,9 @@ func FormatJobStatus(jobs []store.Job, entries []numberedJob) string {
 		}
 	}
 	add(ready, plural(ready, "listo", "listos")+" para revisar")
-	add(notInvoice, plural(notInvoice, "no era una factura", "no eran facturas"))
+	// shortcut: un archivo terminado sin factura puede ser una electrónica o algo que no era un
+	// comprobante; distinguirlos pide un estado nuevo en jobs, que vale la pena si esto se queda.
+	add(notInvoice, "sin cargar ("+plural(notInvoice, "electrónica o no era factura", "electrónicas o no eran facturas")+")")
 	add(waiting, "en espera")
 	add(failed, "con error")
 	text := fmt.Sprintf("📥 Recibí %d %s: %s.", total, plural(total, "archivo", "archivos"), joinWithY(parts))

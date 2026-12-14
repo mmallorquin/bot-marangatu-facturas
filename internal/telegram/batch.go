@@ -14,10 +14,11 @@ import (
 // que tienen dudas no interrumpen: se muestran de a una cuando termina el último archivo.
 // shortcut: la tanda vive en memoria; si el bot se reinicia a mitad, las dudosas quedan en /pendientes.
 type batchProgress struct {
-	open   int     // archivos de la tanda que todavía no terminaron
-	files  int     // archivos que ya terminaron
-	saved  int     // guardadas solas, confirmadas en una línea
-	review []int64 // borradores con dudas, para mostrar al cerrar la tanda
+	open       int     // archivos de la tanda que todavía no terminaron
+	files      int     // archivos que ya terminaron
+	saved      int     // guardadas solas, confirmadas en una línea
+	electronic int     // electrónicas reconocidas por su QR: no se cargan
+	review     []int64 // borradores con dudas, para mostrar al cerrar la tanda
 }
 
 // currentBatch devuelve la tanda del chat si este archivo forma parte de una; nil si llegó solo.
@@ -59,6 +60,9 @@ func batchSummary(p batchProgress) string {
 	var parts []string
 	if p.saved > 0 {
 		parts = append(parts, fmt.Sprintf("%d %s", p.saved, plural(p.saved, "guardada", "guardadas")))
+	}
+	if p.electronic > 0 {
+		parts = append(parts, fmt.Sprintf("%d %s (ya están en Marangatu)", p.electronic, plural(p.electronic, "electrónica", "electrónicas")))
 	}
 	if n := len(p.review); n > 0 {
 		parts = append(parts, fmt.Sprintf("%d para revisar", n))

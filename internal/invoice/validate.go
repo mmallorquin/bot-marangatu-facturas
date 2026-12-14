@@ -136,7 +136,7 @@ func validateIdentity(inv Invoice) []Issue {
 func validateCDC(inv Invoice) []Issue {
 	switch {
 	case inv.CDC == "" && slices.Contains(inv.UncertainFields, FieldCDC):
-		return []Issue{{FieldCDC, "no pude leer el CDC: escribilo o indicá que la factura no es electrónica"}}
+		return []Issue{{FieldCDC, "no pude leer el CDC. Si el comprobante trae un código QR es electrónico: ya figura en Marangatu y podés descartarlo. Si no, indicá que no tiene CDC"}}
 	case inv.CDC != "" && !cdcPattern.MatchString(inv.CDC):
 		return []Issue{{FieldCDC, "el CDC debería tener 44 dígitos; corregilo o quitalo si la factura no es electrónica"}}
 	}
