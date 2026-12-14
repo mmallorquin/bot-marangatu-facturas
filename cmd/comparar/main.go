@@ -48,6 +48,7 @@ func run() error {
 	dir := flag.String("carpeta", "facturas", "carpeta con las fotos")
 	parallel := flag.Int("paralelo", 4, "lecturas simultáneas")
 	zdr := flag.Bool("zdr", true, "usar solo proveedores con retención cero")
+	minimum := flag.Int("minimo", 0, "con "+benchmark.ExpectedFile+" en la carpeta: fotos que cada configuración debe leer con todos los campos bien")
 	flag.Parse()
 
 	if err := godotenv.Load(); err != nil && !errors.Is(err, fs.ErrNotExist) {
@@ -66,6 +67,10 @@ func run() error {
 	if err != nil {
 		return err
 	}
+	expected, err := benchmark.LoadExpected(*dir)
+	if err != nil {
+		return err
+	}
 	if len(photos) == 0 {
 		return fmt.Errorf("no hay fotos JPG, PNG o WEBP en %s", *dir)
 	}
@@ -81,7 +86,24 @@ func run() error {
 	}
 	runs := benchmark.Execute(ctx, photos, setups, newReader, *parallel, progressPrinter(total))
 
-	fmt.Println(benchmark.FormatTables(benchmark.Summarize(runs), runs))
+	scores := benchmark.Score(runs, expected)
+	fmt.Println(benchmark.FormatTables(benchmark.Summarize(runs), runs, scores))
+	return checkMinimum(scores, setups, *minimum)
+}
+
+// checkMinimum falla si alguna configuración leyó con todos los campos bien menos fotos que minimum.
+func checkMinimum(scores map[benchmark.Setup]benchmark.Accuracy, setups []benchmark.Setup, minimum int) error {
+	if minimum <= 0 {
+		return nil
+	}
+	if scores == nil {
+		return fmt.Errorf("-minimo necesita un %s en la carpeta de fotos", benchmark.ExpectedFile)
+	}
+	for _, setup := range setups {
+		if acc := scores[setup]; acc.Exact < minimum {
+			return fmt.Errorf("%s acertó todos los campos en %d de %d fotos; se pedían al menos %d", setup.Label(), acc.Exact, acc.Photos, minimum)
+		}
+	}
 	return nil
 }
 

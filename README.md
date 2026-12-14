@@ -108,7 +108,14 @@ Si algo no cierra, el bot te avisa qué revisar.
 
 ## Cómo correrlo
 
-Necesitás [Go 1.27+](https://go.dev/dl/) y un bot de Telegram.
+En corto, con [Go 1.27+](https://go.dev/dl/) instalado:
+
+```bash
+cp .env.example .env   # completá TELEGRAM_BOT_TOKEN (de @BotFather) y OPENROUTER_API_KEY
+go run ./cmd/bot       # después mandale /start y una foto al bot, en un chat privado
+```
+
+Paso a paso:
 
 1. Creá tu bot hablándole a [@BotFather](https://t.me/BotFather) → `/newbot`, y copiá el token.
 2. Creá una key en [openrouter.ai/keys](https://openrouter.ai/keys), con un límite de crédito.
@@ -296,6 +303,25 @@ go run ./cmd/comparar -modelos google/gemini-3.1-flash-lite,deepseek/deepseek-v4
 
 Muestra una tabla con cuántas facturas leyó bien cada configuración, cuánto costó y cuánto tardó.
 No imprime datos de las facturas. Ojo: cada foto × configuración es una llamada paga a OpenRouter.
+
+### Medir aciertos contra valores correctos
+
+Si la carpeta tiene un `esperado.json` (nombre de archivo → los campos correctos, con los mismos
+nombres que devuelve el modelo), la tabla agrega cuántas fotos se leyeron con **todos** los campos
+bien y qué campos fallaron, separando los mal leídos de los que vinieron vacíos. Compara RUC, razón
+social, timbrado, número, fecha, total, IVA 10 %, IVA 5 % y exentas.
+
+`tests/fixtures/` trae 10 imágenes de prueba con su `esperado.json`: 8 facturas ficticias, una
+ilegible y una que no es un comprobante. En esas dos lo correcto es no inventar datos.
+
+```bash
+go run ./cmd/comparar -carpeta tests/fixtures -modelos google/gemini-3.1-flash-lite -minimo 9
+```
+
+Con `-minimo 9` el comando termina con error si alguna configuración acierta menos de 9 fotos.
+Son 10 llamadas pagas (cerca de USD 0,01). Las imágenes son dibujos nítidos: sirven para detectar
+regresiones, no para estimar el acierto con fotos reales. Para eso, armá un `esperado.json` junto a
+tus fotos en `facturas/`, que no se sube al repositorio.
 
 ## Tests
 

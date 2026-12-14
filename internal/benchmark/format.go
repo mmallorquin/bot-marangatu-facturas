@@ -5,9 +5,10 @@ import (
 	"strings"
 )
 
-// FormatTables arma dos tablas Markdown: el resumen por configuración y una matriz
-// foto × configuración. No incluye ningún dato de las facturas.
-func FormatTables(summaries []Summary, runs []Run) string {
+// FormatTables arma las tablas Markdown: el resumen por configuración, una matriz
+// foto × configuración y, si hay valores esperados (scores), los aciertos contra ellos.
+// No incluye ningún dato de las facturas.
+func FormatTables(summaries []Summary, runs []Run, scores map[Setup]Accuracy) string {
 	var b strings.Builder
 	b.WriteString("## Resumen\n\n")
 	b.WriteString("| Configuración | ✅ Limpias | ⚠️ Con avisos | 🤔 No factura | ❌ Errores | Coinciden | Costo total | Costo/foto | Seg. prom. | Seg. máx. | Tokens razon. |\n")
@@ -41,6 +42,9 @@ func FormatTables(summaries []Summary, runs []Run) string {
 			fmt.Fprintf(&b, " %s |", cells[photo][s.Setup])
 		}
 		b.WriteString("\n")
+	}
+	if scores != nil {
+		b.WriteString(formatAccuracy(summaries, scores))
 	}
 	return b.String()
 }
