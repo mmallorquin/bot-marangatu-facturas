@@ -20,6 +20,7 @@ const (
 		"/exportar — elegí un período, revisá el resumen y descargá ZIP, CSV o Excel.\n" +
 		"/ajustes — tu RUC, impuestos, registro 955/956, guardado automático, recordatorios y borrado de datos.\n" +
 		"/estado — cuántos archivos recibí, cuáles están en espera o con error, y reintentarlos.\n" +
+		"Si el comprobante trae un código QR, es electrónico: lo reconozco solo y no hay nada que cargar. En un ticket largo, sacale la foto de cerca al QR.\n" +
 		"/cancelar — salir de una corrección o configuración.\n\n" +
 		"Los comandos anteriores siguen disponibles: /resumen, /pendientes, /ruc, /imputar, /registro, /autoguardar, /recordatorios y /borrar_mis_datos.\n\n" +
 		"El bot no presenta tus registros ante la DNIT.\n" + presentationHint + "\n" + retentionHint

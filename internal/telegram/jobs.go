@@ -13,6 +13,7 @@ import (
 	"github.com/go-telegram/bot/models"
 
 	"github.com/mmallorquin/bot-marangatu-facturas/internal/reader"
+	"github.com/mmallorquin/bot-marangatu-facturas/internal/sifen"
 	"github.com/mmallorquin/bot-marangatu-facturas/internal/store"
 )
 
@@ -23,6 +24,7 @@ const (
 	retryJobCallback = "jr"
 
 	DownloadErrorMessage = "😕 No pude descargar el archivo desde Telegram. Probá de nuevo o mandalo otra vez."
+	ElectronicQRNote     = "✅ Ya figura en Marangatu, así que no la cargo ni hace falta revisarla. Allá solo te queda imputarla."
 	DailyLimitMessage    = "🚦 Hoy ya recibí %d archivos de este chat, que es el máximo por día. Mandá este mañana."
 	ReadTimeoutMessage   = "⏳ La lectura tardó demasiado y no sé si se llegó a cobrar. " +
 		"Mirá /pendientes y, si la factura no está, tocá Reintentar."
@@ -115,6 +117,13 @@ func (h *handler) processJob(ctx context.Context, b *bot.Bot, job store.Job) {
 		})
 		return
 	}
+	// Una factura electrónica se reconoce por su QR, sin lectura paga ni revisión: ya figura en
+	// Marangatu y no entra al archivo, así que hacerla corregir sería trabajo perdido.
+	if receipt, ok := sifen.ReadQR(data); ok {
+		release()
+		h.finishRead(ctx, func(ctx context.Context) { h.showElectronic(ctx, b, job, receipt) })
+		return
+	}
 	if !h.advanceOrFail(ctx, b, job, state, store.JobReading) {
 		return
 	}
@@ -142,6 +151,32 @@ func (h *handler) processJob(ctx context.Context, b *bot.Bot, job store.Job) {
 	h.finishRead(ctx, func(ctx context.Context) {
 		h.showReadInvoice(ctx, b, job, result, time.Since(start).Seconds())
 	})
+}
+
+// showElectronic cierra el trabajo de una factura electrónica y le dice al usuario por qué no hay
+// nada que cargar. No crea borrador: todo lo que se sabe sale del QR y no hay qué revisar.
+func (h *handler) showElectronic(ctx context.Context, b *bot.Bot, job store.Job, receipt sifen.Receipt) {
+	if err := h.deps.Store.AdvanceJob(ctx, job.ChatID, job.ID, store.JobDownloading, store.JobDone); err != nil {
+		if !errors.Is(err, store.ErrJobGone) {
+			h.logger.Warn("no se pudo cerrar el archivo", "chat_id", job.ChatID, "error", err)
+		}
+		return
+	}
+	h.track(ctx, job.ChatID, store.Event{Kind: store.EventElectronic})
+	if batch := currentBatch(ctx); batch != nil {
+		batch.electronic++
+	}
+	h.sendReply(ctx, b, job.ChatID, job.MessageID, FormatElectronic(receipt), nil)
+}
+
+// FormatElectronic es la respuesta a una factura electrónica reconocida por su QR.
+func FormatElectronic(receipt sifen.Receipt) string {
+	cdc := receipt.CDC
+	line := fmt.Sprintf("🧾 Factura electrónica %s · RUC %s · %s", cdc.Number(), cdc.RUC(), displayDate(cdc.Date))
+	if receipt.Total > 0 {
+		line += " · " + formatGs(receipt.Total) + " Gs"
+	}
+	return line + "\n" + ElectronicQRNote
 }
 
 // reportDownloadFailure cierra el trabajo como error de descarga y ofrece reintentarlo.

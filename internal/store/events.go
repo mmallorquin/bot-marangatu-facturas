@@ -18,6 +18,7 @@ const (
 	EventPhotoRejected    = "foto_rechazada" // detalle: formato | tamano
 	EventRead             = "lectura"        // detalle: ok | avisos
 	EventNotInvoice       = "no_factura"     // la IA dijo que la imagen no es un comprobante
+	EventElectronic       = "electronica_qr" // factura electrónica reconocida por su QR: sin lectura ni revisión
 	EventReadError        = "lectura_error"  // detalle: descarga | ia
 	EventSaved            = "guardada"       // detalle: corregida | sin_corregir
 	EventDuplicate        = "duplicada"      // quiso guardar una factura que ya tenía

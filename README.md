@@ -176,6 +176,10 @@ sin leer de nuevo el archivo; vuelve a entrar en el ZIP cuando la guardás otra 
 
 Para que revisar sea rápido:
 
+- Una factura electrónica se reconoce por el código QR de su KuDE, sin lectura paga y sin pedirte
+  nada: ya figura en Marangatu y no entra al archivo. El bot responde con su número, RUC, fecha y
+  total, y sigue con la próxima. Si el QR queda chico o movido en la foto no lo ve y la trata como
+  antes; en un ticket largo conviene sacarle la foto de cerca al QR.
 - Si el RUC, el timbrado o el número no cierran, el bot vuelve a leer la foto una vez, enfocado en
   esos datos, antes de preguntarte nada. Se queda con la lectura que tenga menos para revisar.
 - Si el RUC no se lee bien y ya guardaste facturas del mismo emisor, usa ese RUC y te lo avisa.
