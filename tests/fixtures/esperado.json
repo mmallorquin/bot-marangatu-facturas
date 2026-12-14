@@ -1,0 +1,44 @@
+{
+  "factura-01-gravada-10.png": {
+    "es_comprobante": true, "tipo": "factura", "ruc_emisor": "80000519-8", "razon_social_emisor": "Comercial Ejemplo S.A.",
+    "timbrado": "12345678", "numero": "001-001-0001234", "fecha": "2026-09-20", "condicion": "contado", "moneda": "PYG",
+    "exentas": 0, "gravada_5": 0, "gravada_10": 150000, "iva_5": 0, "iva_10": 13636, "total": 150000, "cdc": "", "campos_dudosos": []
+  },
+  "factura-02-gravada-5.png": {
+    "es_comprobante": true, "tipo": "factura", "ruc_emisor": "80024627-6", "razon_social_emisor": "Ferretería de Prueba S.R.L.",
+    "timbrado": "87654321", "numero": "001-002-0000045", "fecha": "2026-10-03", "condicion": "contado", "moneda": "PYG",
+    "exentas": 0, "gravada_5": 105000, "gravada_10": 0, "iva_5": 5000, "iva_10": 0, "total": 105000, "cdc": "", "campos_dudosos": []
+  },
+  "factura-03-exenta.png": {
+    "es_comprobante": true, "tipo": "factura", "ruc_emisor": "80000519-8", "razon_social_emisor": "Comercial Ejemplo S.A.",
+    "timbrado": "12345678", "numero": "002-001-0000789", "fecha": "2026-10-15", "condicion": "contado", "moneda": "PYG",
+    "exentas": 80000, "gravada_5": 0, "gravada_10": 0, "iva_5": 0, "iva_10": 0, "total": 80000, "cdc": "", "campos_dudosos": []
+  },
+  "factura-04-mixta.png": {
+    "es_comprobante": true, "tipo": "factura", "ruc_emisor": "80024627-6", "razon_social_emisor": "Ferretería de Prueba S.R.L.",
+    "timbrado": "87654321", "numero": "001-001-0012345", "fecha": "2026-11-02", "condicion": "credito", "moneda": "PYG",
+    "exentas": 15000, "gravada_5": 42000, "gravada_10": 220000, "iva_5": 2000, "iva_10": 20000, "total": 277000, "cdc": "", "campos_dudosos": []
+  },
+  "factura-05-credito.png": {
+    "es_comprobante": true, "tipo": "factura", "ruc_emisor": "80000519-8", "razon_social_emisor": "Comercial Ejemplo S.A.",
+    "timbrado": "12345678", "numero": "001-003-0000007", "fecha": "2026-11-18", "condicion": "credito", "moneda": "PYG",
+    "exentas": 0, "gravada_5": 0, "gravada_10": 1100000, "iva_5": 0, "iva_10": 100000, "total": 1100000, "cdc": "", "campos_dudosos": []
+  },
+  "factura-06-monto-grande.png": {
+    "es_comprobante": true, "tipo": "factura", "ruc_emisor": "80024627-6", "razon_social_emisor": "Ferretería de Prueba S.R.L.",
+    "timbrado": "87654321", "numero": "003-001-0004567", "fecha": "2026-08-30", "condicion": "contado", "moneda": "PYG",
+    "exentas": 0, "gravada_5": 0, "gravada_10": 12650000, "iva_5": 0, "iva_10": 1150000, "total": 12650000, "cdc": "", "campos_dudosos": []
+  },
+  "factura-07-inclinada.png": {
+    "es_comprobante": true, "tipo": "factura", "ruc_emisor": "80000519-8", "razon_social_emisor": "Comercial Ejemplo S.A.",
+    "timbrado": "12345678", "numero": "001-001-0001300", "fecha": "2026-12-01", "condicion": "contado", "moneda": "PYG",
+    "exentas": 0, "gravada_5": 0, "gravada_10": 33000, "iva_5": 0, "iva_10": 3000, "total": 33000, "cdc": "", "campos_dudosos": []
+  },
+  "factura-08-acostada.png": {
+    "es_comprobante": true, "tipo": "factura", "ruc_emisor": "80024627-6", "razon_social_emisor": "Ferretería de Prueba S.R.L.",
+    "timbrado": "87654321", "numero": "001-002-0000101", "fecha": "2026-12-05", "condicion": "contado", "moneda": "PYG",
+    "exentas": 9000, "gravada_5": 21000, "gravada_10": 0, "iva_5": 1000, "iva_10": 0, "total": 30000, "cdc": "", "campos_dudosos": []
+  },
+  "ilegible.png": {"es_comprobante": false},
+  "no-comprobante-lista.png": {"es_comprobante": false}
+}

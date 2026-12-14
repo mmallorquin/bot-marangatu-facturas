@@ -30,3 +30,7 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# Fixtures de prueba: comprobantes ficticios dibujados por tests/fixtures/generar.py.
+# Es la única carpeta donde entran imágenes; nunca poner ahí una factura real.
+!tests/fixtures/*.png

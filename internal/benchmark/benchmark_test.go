@@ -140,7 +140,7 @@ func TestSetupLabel(t *testing.T) {
 func TestFormatTablesShowsSummaryAndPerPhotoMatrixWithoutInvoiceData(t *testing.T) {
 	runs := sampleRuns()
 
-	text := FormatTables(Summarize(runs), runs)
+	text := FormatTables(Summarize(runs), runs, nil)
 
 	for _, want := range []string{"| Configuración |", "a.jpg", "b.jpg", "✅", "⚠️", "🤔", "❌"} {
 		if !strings.Contains(text, want) {

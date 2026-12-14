@@ -2,6 +2,7 @@ package main
 
 import (
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/mmallorquin/bot-marangatu-facturas/internal/benchmark"
@@ -36,5 +37,25 @@ func TestParseSetupsRejectsInvalidInput(t *testing.T) {
 				t.Error("se esperaba un error")
 			}
 		})
+	}
+}
+
+func TestCheckMinimumFailsWhenAConfigurationReadsTooFewPhotosRight(t *testing.T) {
+	good := benchmark.Setup{Model: "modelo-bueno"}
+	bad := benchmark.Setup{Model: "modelo-flojo"}
+	scores := map[benchmark.Setup]benchmark.Accuracy{good: {Photos: 10, Exact: 9}, bad: {Photos: 10, Exact: 7}}
+
+	if err := checkMinimum(scores, []benchmark.Setup{good}, 9); err != nil {
+		t.Errorf("9 de 10 con mínimo 9 debe pasar: %v", err)
+	}
+	err := checkMinimum(scores, []benchmark.Setup{good, bad}, 9)
+	if err == nil || !strings.Contains(err.Error(), "modelo-flojo") || !strings.Contains(err.Error(), "7 de 10") {
+		t.Errorf("debía fallar nombrando la configuración y sus aciertos: %v", err)
+	}
+	if err := checkMinimum(nil, []benchmark.Setup{good}, 9); err == nil {
+		t.Error("pedir un mínimo sin esperado.json es un error, no un éxito silencioso")
+	}
+	if err := checkMinimum(nil, []benchmark.Setup{good}, 0); err != nil {
+		t.Errorf("sin mínimo no se exige nada: %v", err)
 	}
 }
